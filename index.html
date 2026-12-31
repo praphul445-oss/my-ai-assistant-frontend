@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My AI Assistant</title>
@@ -14,7 +15,7 @@
 
     <link
         rel="icon"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' rx='10' fill='%230b0f14' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='10' fill='none' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%2339ff8c'/%3E%3C/svg%3E"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='30' y1='6' x2='30' y2='20'/%3E%3Cline x1='50' y1='6' x2='50' y2='20'/%3E%3Cline x1='70' y1='6' x2='70' y2='20'/%3E%3Cline x1='30' y1='80' x2='30' y2='94'/%3E%3Cline x1='50' y1='80' x2='50' y2='94'/%3E%3Cline x1='70' y1='80' x2='70' y2='94'/%3E%3Cline x1='6' y1='30' x2='20' y2='30'/%3E%3Cline x1='6' y1='50' x2='20' y2='50'/%3E%3Cline x1='6' y1='70' x2='20' y2='70'/%3E%3Cline x1='80' y1='30' x2='94' y2='30'/%3E%3Cline x1='80' y1='50' x2='94' y2='50'/%3E%3Cline x1='80' y1='70' x2='94' y2='70'/%3E%3C/g%3E%3Crect x='20' y='20' width='60' height='60' rx='10' fill='%230b0f14' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='10' fill='none' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%2339ff8c'/%3E%3Cline x1='50' y1='32' x2='50' y2='40' stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='50' y1='60' x2='50' y2='68' stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='32' y1='50' x2='40' y2='50' stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='60' y1='50' x2='68' y2='50' stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
     >
 
     <link rel="stylesheet" href="style.css">
@@ -31,23 +32,30 @@
             position: fixed;
             inset: 0;
             z-index: 9999;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             background:
                 radial-gradient(circle at top, rgba(0, 229, 255, 0.12), transparent 45%),
                 radial-gradient(circle at bottom, rgba(57, 255, 140, 0.08), transparent 50%),
                 #05070a;
+
             padding: 20px;
         }
 
         .auth-card {
             width: 100%;
             max-width: 420px;
+
             background: #0d1117;
+
             border: 1px solid rgba(0, 229, 255, 0.25);
             border-radius: 18px;
+
             padding: 34px;
+
             box-shadow:
                 0 0 40px rgba(0, 229, 255, 0.08),
                 0 20px 50px rgba(0, 0, 0, 0.4);
@@ -56,56 +64,79 @@
         .auth-logo {
             width: 52px;
             height: 52px;
+
             margin: 0 auto 18px;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             border-radius: 14px;
+
             background: #05070a;
             border: 1px solid rgba(0, 229, 255, 0.3);
             color: #ffffff;
+
             font-size: 25px;
         }
 
         .auth-title {
             margin: 0;
+
             text-align: center;
+
             font-size: 25px;
             font-weight: 700;
+
             color: #eaf6ff;
         }
 
         .auth-subtitle {
             margin: 8px 0 28px;
+
             text-align: center;
+
             font-size: 14px;
+
             color: #8a97a6;
         }
 
         .auth-tabs {
             display: flex;
+
             background: #05070a;
+
             border-radius: 10px;
+
             padding: 4px;
+
             margin-bottom: 22px;
         }
 
         .auth-tab {
             flex: 1;
+
             border: none;
             background: transparent;
+
             padding: 10px;
+
             border-radius: 8px;
+
             font-size: 14px;
             font-weight: 600;
+
             color: #8a97a6;
+
             cursor: pointer;
+
             transition: 0.2s;
         }
 
         .auth-tab.active {
             background: #1a2129;
             color: #00e5ff;
+
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
         }
 
@@ -119,41 +150,60 @@
 
         .auth-label {
             display: block;
+
             margin-bottom: 7px;
+
             font-size: 13px;
             font-weight: 600;
+
             color: #b0bac6;
         }
 
         .auth-input {
             width: 100%;
+
             box-sizing: border-box;
+
             padding: 12px 13px;
+
             margin-bottom: 16px;
+
             border: 1px solid #232b35;
             border-radius: 9px;
+
             outline: none;
+
             font-size: 14px;
+
             background: #05070a;
             color: #eaf6ff;
+
             transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .auth-input:focus {
             border-color: #00e5ff;
+
             box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.15);
         }
 
         .auth-button {
             width: 100%;
+
             border: none;
+
             padding: 12px;
+
             border-radius: 9px;
+
             background: linear-gradient(135deg, #00e5ff, #39ff8c);
             color: #06110d;
+
             font-size: 14px;
             font-weight: 700;
+
             cursor: pointer;
+
             transition: 0.2s;
         }
 
@@ -184,11 +234,16 @@
         .auth-back-btn {
             border: none;
             background: transparent;
+
             margin-bottom: 10px;
+
             padding: 4px 0;
+
             font-size: 13px;
             font-weight: 600;
+
             color: #6b7280;
+
             cursor: pointer;
         }
 
@@ -198,9 +253,13 @@
 
         .auth-message {
             min-height: 20px;
+
             margin-top: 14px;
+
             text-align: center;
+
             font-size: 13px;
+
             line-height: 1.5;
         }
 
@@ -214,8 +273,11 @@
 
         .auth-footer {
             margin-top: 25px;
+
             text-align: center;
+
             font-size: 12px;
+
             color: #6b7684;
         }
 
@@ -230,23 +292,33 @@
         .user-account {
             display: flex;
             align-items: center;
+
             gap: 10px;
+
             padding: 10px 12px;
+
             margin-bottom: 8px;
+
             border-radius: 10px;
+
             background: rgba(0, 0, 0, 0.035);
         }
 
         .user-avatar {
             width: 32px;
             height: 32px;
+
             flex-shrink: 0;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             border-radius: 50%;
+
             background: #111827;
             color: white;
+
             font-size: 13px;
             font-weight: 600;
         }
@@ -263,19 +335,27 @@
 
         .user-email {
             overflow: hidden;
+
             text-overflow: ellipsis;
             white-space: nowrap;
+
             font-size: 12px;
             color: #374151;
         }
 
         .logout-button {
             border: none;
+
             background: transparent;
+
             color: #6b7280;
+
             cursor: pointer;
+
             padding: 6px;
+
             border-radius: 6px;
+
             font-size: 16px;
         }
 
@@ -289,75 +369,16 @@
            ========================================================= */
 
         @media (max-width: 480px) {
+
             .auth-card {
                 padding: 26px 20px;
+
                 border-radius: 15px;
             }
 
             .auth-title {
                 font-size: 22px;
             }
-        }
-
-        .hardware-pairing-controls,
-        .hardware-pairing-code-row {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        .hardware-action-button {
-            min-height: 42px;
-            padding: 10px 15px;
-            border: 1px solid rgba(0, 229, 255, 0.45);
-            border-radius: 9px;
-            background: rgba(0, 229, 255, 0.12);
-            color: var(--text-primary, #eaf6ff);
-            font: inherit;
-            font-size: 13px;
-            font-weight: 650;
-            cursor: pointer;
-        }
-
-        .hardware-action-button:hover:not(:disabled) {
-            background: rgba(0, 229, 255, 0.2);
-        }
-
-        .hardware-action-button:disabled {
-            opacity: 0.6;
-            cursor: wait;
-        }
-
-        .hardware-secondary-button {
-            border-color: var(--hardware-border);
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        .hardware-pairing-panel {
-            margin-top: 16px;
-            padding: 16px;
-            border: 1px solid var(--hardware-border);
-            border-radius: 12px;
-            background: rgba(0, 229, 255, 0.04);
-        }
-
-        .hardware-pairing-code-row {
-            justify-content: space-between;
-            margin-top: 8px;
-        }
-
-        #hardwarePairingCode {
-            color: var(--hardware-green);
-            font-size: clamp(24px, 4vw, 34px);
-            font-weight: 800;
-            letter-spacing: 0.18em;
-            overflow-wrap: anywhere;
-        }
-
-        .hardware-component-statuses {
-            margin-top: 12px;
         }
 
         /* =========================================================
@@ -367,256 +388,21 @@
         [hidden] {
             display: none !important;
         }
-
-        /* =========================================================
-           HARDWARE DASHBOARD
-           ========================================================= */
-
-        #hardwareSection {
-            --hardware-cyan: #00e5ff;
-            --hardware-green: #39ff8c;
-            --hardware-muted: #8a97a6;
-            --hardware-border: rgba(138, 151, 166, 0.2);
-        }
-
-        .hardware-dashboard {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px;
-            margin-top: 22px;
-        }
-
-        .hardware-status-card,
-        .hardware-components-card,
-        .hardware-next-card {
-            min-width: 0;
-            padding: 24px;
-            border: 1px solid var(--hardware-border);
-            border-radius: 16px;
-            background: rgba(13, 17, 23, 0.72);
-        }
-
-        .hardware-status-card {
-            grid-column: 1 / -1;
-        }
-
-        .hardware-status-heading {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .hardware-eyebrow {
-            display: inline-block;
-            margin-bottom: 10px;
-            color: var(--hardware-cyan);
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 1.4px;
-        }
-
-        .hardware-status-heading h3,
-        .hardware-components-card h3,
-        .hardware-next-card h3 {
-            margin: 0;
-            color: var(--text-primary, #eaf6ff);
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .hardware-status-heading p,
-        .hardware-card-description,
-        .hardware-next-card p {
-            margin: 8px 0 0;
-            color: var(--hardware-muted);
-            font-size: 13px;
-            line-height: 1.65;
-        }
-
-        .hardware-status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 8px 12px;
-            border: 1px solid rgba(255, 184, 77, 0.3);
-            border-radius: 999px;
-            background: rgba(255, 184, 77, 0.08);
-            color: #ffc66d;
-            font-size: 12px;
-            font-weight: 600;
-            white-space: nowrap;
-        }
-
-        .hardware-status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #ffc66d;
-        }
-
-        .hardware-status-details {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        .hardware-detail {
-            min-width: 0;
-            padding: 14px;
-            border: 1px solid var(--hardware-border);
-            border-radius: 10px;
-            background: rgba(5, 7, 10, 0.35);
-        }
-
-        .hardware-detail span {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--hardware-muted);
-            font-size: 11px;
-        }
-
-        .hardware-detail strong {
-            display: block;
-            overflow-wrap: anywhere;
-            color: var(--text-primary, #eaf6ff);
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .hardware-notice {
-            margin: 18px 0 0;
-            padding: 12px 14px;
-            border-left: 3px solid var(--hardware-cyan);
-            border-radius: 0 8px 8px 0;
-            background: rgba(0, 229, 255, 0.06);
-            color: var(--hardware-muted);
-            font-size: 12px;
-            line-height: 1.65;
-        }
-
-        .hardware-card-description {
-            margin-bottom: 18px;
-        }
-
-        .hardware-component {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 15px 0;
-            border-top: 1px solid var(--hardware-border);
-        }
-
-        .hardware-component-icon {
-            width: 40px;
-            height: 40px;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid rgba(0, 229, 255, 0.22);
-            border-radius: 10px;
-            background: rgba(0, 229, 255, 0.07);
-            color: var(--hardware-cyan);
-            font-size: 20px;
-        }
-
-        .hardware-component > div:nth-child(2) {
-            min-width: 0;
-            flex: 1;
-        }
-
-        .hardware-component strong {
-            display: block;
-            color: var(--text-primary, #eaf6ff);
-            font-size: 13px;
-        }
-
-        .hardware-component p {
-            margin: 5px 0 0;
-            color: var(--hardware-muted);
-            font-size: 12px;
-            line-height: 1.5;
-        }
-
-        .hardware-planned-label {
-            flex-shrink: 0;
-            color: var(--hardware-muted);
-            font-size: 10px;
-            white-space: nowrap;
-        }
-
-        .hardware-next-card {
-            grid-column: 1 / -1;
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
-            background:
-                linear-gradient(120deg, rgba(0, 229, 255, 0.055), transparent 65%),
-                rgba(13, 17, 23, 0.72);
-        }
-
-        .hardware-next-card p {
-            max-width: 620px;
-        }
-
-        .hardware-step-label {
-            display: inline-flex;
-            align-items: center;
-            padding: 9px 12px;
-            border: 1px solid rgba(57, 255, 140, 0.22);
-            border-radius: 8px;
-            background: rgba(57, 255, 140, 0.06);
-            color: var(--hardware-green);
-            font-size: 11px;
-            line-height: 1.5;
-        }
-
-        @media (max-width: 760px) {
-            .hardware-dashboard {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .hardware-status-card,
-            .hardware-next-card {
-                grid-column: auto;
-            }
-
-            .hardware-status-details {
-                grid-template-columns: minmax(0, 1fr);
-            }
-
-            .hardware-status-card,
-            .hardware-components-card,
-            .hardware-next-card {
-                padding: 18px;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .hardware-component {
-                align-items: flex-start;
-                flex-wrap: wrap;
-            }
-
-            .hardware-planned-label {
-                margin-left: 52px;
-            }
-        }
     </style>
+
 </head>
+
 
 <body>
 
     <!-- =========================================================
          PUBLIC WELCOME SCREEN
+         (shown first, before any login form — this is what
+         visitors and crawlers see on landing)
          ========================================================= -->
 
     <div id="welcomeScreen" class="auth-screen">
+
         <div class="auth-card">
 
             <div class="auth-logo">
@@ -645,7 +431,9 @@
                 </svg>
             </div>
 
-            <h1 class="auth-title">My AI Assistant</h1>
+            <h1 class="auth-title">
+                My AI Assistant
+            </h1>
 
             <p class="auth-subtitle">
                 Your personal AI assistant — chat, upload
@@ -653,11 +441,19 @@
                 or create a free account to get started.
             </p>
 
-            <button type="button" class="auth-button" onclick="openAuthScreen('login')">
+            <button
+                type="button"
+                class="auth-button"
+                onclick="openAuthScreen('login')"
+            >
                 Log In
             </button>
 
-            <button type="button" class="auth-button auth-button-secondary" onclick="openAuthScreen('signup')">
+            <button
+                type="button"
+                class="auth-button auth-button-secondary"
+                onclick="openAuthScreen('signup')"
+            >
                 Create Account
             </button>
 
@@ -667,14 +463,20 @@
                 A personal AI chatbot project — chat,
                 upload documents, and get instant answers.
             </div>
+
         </div>
+
     </div>
+
 
     <!-- =========================================================
          AUTHENTICATION SCREEN
+         (only shown after the visitor chooses Log In /
+         Create Account above)
          ========================================================= -->
 
     <div id="authScreen" class="auth-screen" hidden>
+
         <div class="auth-card">
 
             <button type="button" class="auth-back-btn" onclick="backToWelcome()">
@@ -707,24 +509,48 @@
                 </svg>
             </div>
 
-            <h1 class="auth-title">My AI Assistant</h1>
+            <h1 class="auth-title">
+                My AI Assistant
+            </h1>
 
             <p class="auth-subtitle">
                 Sign in to continue to your AI assistant
             </p>
 
+
+            <!-- Login / Signup tabs -->
+
             <div class="auth-tabs">
-                <button type="button" id="loginTab" class="auth-tab active" onclick="showAuthForm('login')">
+
+                <button
+                    type="button"
+                    id="loginTab"
+                    class="auth-tab active"
+                    onclick="showAuthForm('login')"
+                >
                     Login
                 </button>
 
-                <button type="button" id="signupTab" class="auth-tab" onclick="showAuthForm('signup')">
+                <button
+                    type="button"
+                    id="signupTab"
+                    class="auth-tab"
+                    onclick="showAuthForm('signup')"
+                >
                     Create Account
                 </button>
+
             </div>
 
-            <form id="loginForm" class="auth-form active">
-                <label class="auth-label" for="loginEmail">Email</label>
+
+            <!-- LOGIN FORM -->
+
+            <form id="loginForm" class="auth-form active" onsubmit="loginUser(event)">
+
+                <label class="auth-label" for="loginEmail">
+                    Email
+                </label>
+
                 <input
                     id="loginEmail"
                     class="auth-input"
@@ -734,7 +560,10 @@
                     required
                 >
 
-                <label class="auth-label" for="loginPassword">Password</label>
+                <label class="auth-label" for="loginPassword">
+                    Password
+                </label>
+
                 <input
                     id="loginPassword"
                     class="auth-input"
@@ -747,10 +576,18 @@
                 <button id="loginButton" class="auth-button" type="submit">
                     Login
                 </button>
+
             </form>
 
-            <form id="signupForm" class="auth-form">
-                <label class="auth-label" for="signupEmail">Email</label>
+
+            <!-- SIGNUP FORM -->
+
+            <form id="signupForm" class="auth-form" onsubmit="signupUser(event)">
+
+                <label class="auth-label" for="signupEmail">
+                    Email
+                </label>
+
                 <input
                     id="signupEmail"
                     class="auth-input"
@@ -760,7 +597,10 @@
                     required
                 >
 
-                <label class="auth-label" for="signupPassword">Password</label>
+                <label class="auth-label" for="signupPassword">
+                    Password
+                </label>
+
                 <input
                     id="signupPassword"
                     class="auth-input"
@@ -771,7 +611,10 @@
                     required
                 >
 
-                <label class="auth-label" for="signupConfirmPassword">Confirm Password</label>
+                <label class="auth-label" for="signupConfirmPassword">
+                    Confirm Password
+                </label>
+
                 <input
                     id="signupConfirmPassword"
                     class="auth-input"
@@ -785,15 +628,23 @@
                 <button id="signupButton" class="auth-button" type="submit">
                     Create Account
                 </button>
+
             </form>
 
+
+            <!-- Authentication message -->
+
             <div id="authMessage" class="auth-message"></div>
+
 
             <div class="auth-footer">
                 AI Assistant created by <strong>praphul</strong>
             </div>
+
         </div>
+
     </div>
+
 
     <!-- =========================================================
          MAIN APPLICATION
@@ -801,22 +652,35 @@
 
     <div id="appShell" class="app" hidden>
 
-        <!-- SIDEBAR -->
+        <!-- =====================================================
+             SIDEBAR
+             ===================================================== -->
 
         <aside class="sidebar">
+
             <div class="sidebar-top">
 
                 <div class="brand">
-                    <div class="brand-icon">🤖</div>
-                    <div class="brand-text">My AI Assistant</div>
+
+                    <div class="brand-icon">
+                        🤖
+                    </div>
+
+                    <div class="brand-text">
+                        My AI Assistant
+                    </div>
+
                 </div>
+
 
                 <button class="new-chat-btn" onclick="newChat()">
                     <span>＋</span>
                     <span>New Chat</span>
                 </button>
 
+
                 <nav class="sidebar-nav">
+
                     <button class="nav-item active" onclick="showSection('chat')">
                         <span class="nav-icon">💬</span>
                         <span>Chat</span>
@@ -846,19 +710,34 @@
                         <span class="nav-icon">⚙</span>
                         <span>Settings</span>
                     </button>
+
                 </nav>
+
             </div>
+
 
             <!-- SIDEBAR BOTTOM -->
 
             <div class="sidebar-bottom">
+
+                <!-- User account -->
+
                 <div class="user-account">
 
-                    <div id="userAvatar" class="user-avatar">U</div>
+                    <div id="userAvatar" class="user-avatar">
+                        U
+                    </div>
 
                     <div class="user-details">
-                        <div class="user-label">Signed in as</div>
-                        <div id="userEmail" class="user-email">User</div>
+
+                        <div class="user-label">
+                            Signed in as
+                        </div>
+
+                        <div id="userEmail" class="user-email">
+                            User
+                        </div>
+
                     </div>
 
                     <button
@@ -868,27 +747,46 @@
                     >
                         ↪
                     </button>
+
                 </div>
 
+
                 <div class="sidebar-footer">
-                    <div>created by praphul</div>
+
+                    <div>
+                        created by praphul
+                    </div>
+
                     <div class="online-status">
                         <span class="status-dot"></span>
                         Online
                     </div>
+
                 </div>
+
             </div>
+
         </aside>
 
-        <!-- MOBILE SIDEBAR OVERLAY -->
+
+        <!-- MOBILE SIDEBAR OVERLAY
+             (click outside the sidebar to close it on phone) -->
 
         <div id="sidebarOverlay" class="sidebar-overlay" onclick="closeSidebar()"></div>
 
-        <!-- MAIN CONTENT -->
+
+        <!-- =====================================================
+             MAIN CONTENT
+             ===================================================== -->
 
         <main class="main-content">
 
+            <!-- TOP BAR -->
+
             <header class="topbar">
+
+                <!-- Hamburger: only visible on mobile widths (see CSS) -->
+
                 <button
                     class="mobile-menu-button"
                     onclick="toggleSidebar()"
@@ -899,37 +797,57 @@
                 </button>
 
                 <div class="page-heading">
-                    <h2 id="pageTitle">AI Chat</h2>
-                    <p id="pageSubtitle">Your personal AI assistant</p>
+
+                    <h2 id="pageTitle">
+                        AI Chat
+                    </h2>
+
+                    <p id="pageSubtitle">
+                        Your personal AI assistant
+                    </p>
+
                 </div>
+
             </header>
 
-            <!-- CHAT SECTION -->
+
+            <!-- =================================================
+                 CHAT SECTION
+                 ================================================= -->
 
             <section id="chatSection" class="content-section active">
+
                 <div id="chatbox" class="chatbox">
+
                     <div class="welcome-message">
+
                         <div class="welcome-icon">
                             <img
-                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='20' y='20' width='60' height='60' rx='10' fill='%230b0f14' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='10' fill='none' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%2339ff8c'/%3E%3C/svg%3E"
+                                src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'%3E%3Cline x1='30' y1='6' x2='30' y2='20'/%3E%3Cline x1='50' y1='6' x2='50' y2='20'/%3E%3Cline x1='70' y1='6' x2='70' y2='20'/%3E%3Cline x1='30' y1='80' x2='30' y2='94'/%3E%3Cline x1='50' y1='80' x2='50' y2='94'/%3E%3Cline x1='70' y1='80' x2='70' y2='94'/%3E%3Cline x1='6' y1='30' x2='20' y2='30'/%3E%3Cline x1='6' y1='50' x2='20' y2='50'/%3E%3Cline x1='6' y1='70' x2='20' y2='70'/%3E%3Cline x1='80' y1='30' x2='94' y2='30'/%3E%3Cline x1='80' y1='50' x2='94' y2='50'/%3E%3Cline x1='80' y1='70' x2='94' y2='70'/%3E%3C/g%3E%3Crect x='20' y='20' width='60' height='60' rx='10' fill='%230b0f14' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='10' fill='none' stroke='%2300e5ff' stroke-width='4'/%3E%3Ccircle cx='50' cy='50' r='4' fill='%2339ff8c'/%3E%3Cline x1='50' y1='32' x2='50' y2='40' stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='50' y1='60' x2='50' y2='68' stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='32' y1='50' x2='40' y2='50' stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'/%3E%3Cline x1='60' y1='50' x2='68' y2='50' stroke='%2339ff8c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E"
                                 alt="AI logo"
                                 width="56"
                                 height="56"
                             >
                         </div>
 
-                        <h2>How can I help you?</h2>
+                        <h2>
+                            How can I help you?
+                        </h2>
 
                         <p>
                             Ask me anything or upload a document
                             to work with your knowledge base.
                         </p>
+
                     </div>
+
                 </div>
+
 
                 <!-- CHAT COMPOSER -->
 
                 <div class="composer-container">
+
                     <div id="attachmentMenu" class="attachment-menu">
 
                         <button type="button" class="attachment-option" onclick="selectPDF()">
@@ -946,9 +864,12 @@
                             ⚙
                             <span>Hardware</span>
                         </button>
+
                     </div>
 
+
                     <div class="composer-box">
+
                         <button
                             type="button"
                             class="attachment-btn"
@@ -973,77 +894,136 @@
                         >
                             ↑
                         </button>
+
                     </div>
 
-                    <input id="pdfInput" type="file" accept=".pdf,application/pdf" hidden>
-                    <input id="imageInput" type="file" accept="image/*" hidden>
+
+                    <input
+                        id="pdfInput"
+                        type="file"
+                        accept=".pdf,application/pdf"
+                        hidden
+                    >
+
+                    <input
+                        id="imageInput"
+                        type="file"
+                        accept="image/*"
+                        hidden
+                    >
 
                     <div id="uploadStatus" class="upload-status"></div>
+
                 </div>
+
             </section>
 
-            <!-- HISTORY SECTION -->
+
+            <!-- =================================================
+                 HISTORY SECTION
+                 ================================================= -->
 
             <section id="historySection" class="content-section">
+
                 <div class="section-header">
+
                     <div>
                         <h2>Chat History</h2>
-                        <p>Your previous conversations</p>
+
+                        <p>
+                            Your previous conversations
+                        </p>
                     </div>
 
                     <button class="danger-btn" onclick="clearChatHistory()">
                         Clear History
                     </button>
+
                 </div>
 
                 <div id="historyList" class="history-list"></div>
+
             </section>
 
-            <!-- DOCUMENTS SECTION -->
+
+            <!-- =================================================
+                 DOCUMENTS SECTION
+                 (the list inside #documentsList is filled in by
+                 loadDocumentsList() in script.js)
+                 ================================================= -->
 
             <section id="documentsSection" class="content-section">
+
                 <div class="section-header">
+
                     <div>
-                        <h2>Documents</h2>
-                        <p>Upload PDFs for your AI knowledge base</p>
+
+                        <h2>
+                            Documents
+                        </h2>
+
+                        <p>
+                            Upload PDFs for your AI knowledge base
+                        </p>
+
                     </div>
 
                     <button class="primary-btn" onclick="selectPDF()">
                         + Upload PDF
                     </button>
+
                 </div>
 
                 <div class="documents-container">
-                    <div class="empty-state">
-                        <div class="empty-icon">📄</div>
-                        <h3>Your documents</h3>
-                        <p>
-                            Upload a PDF to add it to the
-                            chatbot's knowledge base.
-                        </p>
-                    </div>
+
+                    <div id="documentsList" class="documents-list"></div>
+
                 </div>
+
             </section>
 
-            <!-- VISION SECTION -->
+
+            <!-- =================================================
+                 VISION SECTION
+                 ================================================= -->
 
             <section id="visionSection" class="content-section">
+
                 <div class="section-header">
+
                     <div>
-                        <h2>Vision</h2>
-                        <p>Image understanding</p>
+
+                        <h2>
+                            Vision
+                        </h2>
+
+                        <p>
+                            Image understanding
+                        </p>
+
                     </div>
+
                 </div>
 
                 <div class="empty-state">
-                    <div class="empty-icon">🖼</div>
-                    <h3>Vision coming soon</h3>
+
+                    <div class="empty-icon">
+                        🖼
+                    </div>
+
+                    <h3>
+                        Vision coming soon
+                    </h3>
+
                     <p>
                         Image analysis will be connected
                         in the next development stage.
                     </p>
+
                 </div>
+
             </section>
+
 
             <!-- =================================================
                  HARDWARE SECTION
@@ -1052,194 +1032,95 @@
             <section id="hardwareSection" class="content-section">
 
                 <div class="section-header">
+
                     <div>
-                        <h2>Hardware</h2>
-                        <p>Connect your AI assistant to physical devices</p>
-                    </div>
-                </div>
 
-                <div class="hardware-dashboard">
+                        <h2>
+                            Hardware
+                        </h2>
 
-                    <!-- DEVICE STATUS -->
-
-                    <div class="hardware-status-card">
-                        <div class="hardware-status-heading">
-                            <div>
-                                <span class="hardware-eyebrow">DEVICE CONNECTION</span>
-                                <h3>ESP32-S3</h3>
-                                <p>AI assistant hardware controller</p>
-                            </div>
-
-                            <span
-                                class="hardware-status-badge"
-                                id="hardwareConnectionBadge"
-                                aria-live="polite"
-                            >
-                                <span class="hardware-status-dot"></span>
-                                Not connected
-                            </span>
-                        </div>
-
-                        <div class="hardware-status-details">
-                            <div class="hardware-detail">
-                                <span>Connection</span>
-                                <strong>Wi-Fi</strong>
-                            </div>
-
-                            <div class="hardware-detail">
-                                <span>Backend verification</span>
-                                <strong id="hardwareBackendStatus">Not verified</strong>
-                            </div>
-
-                            <div class="hardware-detail">
-                                <span>Last activity</span>
-                                <strong id="hardwareLastSeen">No activity yet</strong>
-                            </div>
-                        </div>
-
-                        <div class="hardware-status-details hardware-component-statuses">
-                            <div class="hardware-detail">
-                                <span>Microphone</span>
-                                <strong id="hardwareMicrophoneStatus">Planned</strong>
-                            </div>
-
-                            <div class="hardware-detail">
-                                <span>Audio output</span>
-                                <strong id="hardwareAudioStatus">Planned</strong>
-                            </div>
-                        </div>
-
-                        <div class="hardware-pairing-controls">
-                            <button
-                                type="button"
-                                id="generateHardwarePairingCode"
-                                class="hardware-action-button"
-                            >
-                                Generate pairing code
-                            </button>
-
-                            <button
-                                type="button"
-                                id="refreshHardwareStatus"
-                                class="hardware-action-button hardware-secondary-button"
-                            >
-                                Refresh status
-                            </button>
-                        </div>
-
-                        <div
-                            id="hardwarePairingPanel"
-                            class="hardware-pairing-panel"
-                            hidden
-                        >
-                            <span class="hardware-eyebrow">TEMPORARY PAIRING CODE</span>
-
-                            <div class="hardware-pairing-code-row">
-                                <code id="hardwarePairingCode">------</code>
-
-                                <button
-                                    type="button"
-                                    id="copyHardwarePairingCode"
-                                    class="hardware-action-button hardware-secondary-button"
-                                >
-                                    Copy code
-                                </button>
-                            </div>
-
-                            <p
-                                id="hardwarePairingCountdown"
-                                class="hardware-card-description"
-                                aria-live="polite"
-                            ></p>
-                        </div>
-
-                        <p class="hardware-notice" id="hardwareNotice" aria-live="polite">
-                            Generate a temporary code while logged in. The ESP32-S3 firmware
-                            must submit this code to the backend to complete pairing; generating
-                            a code alone does not connect the device.
-                        </p>
-                    </div>
-
-                    <!-- HARDWARE COMPONENTS -->
-
-                    <div class="hardware-components-card">
-                        <h3>Hardware components</h3>
-
-                        <p class="hardware-card-description">
-                            Planned components for voice interaction.
+                        <p>
+                            Connect your AI assistant to hardware
                         </p>
 
-                        <div class="hardware-component">
-                            <div class="hardware-component-icon" aria-hidden="true">⌁</div>
-
-                            <div>
-                                <strong>INMP441</strong>
-                                <p>I²S microphone · Voice input</p>
-                            </div>
-
-                            <span class="hardware-planned-label">Planned</span>
-                        </div>
-
-                        <div class="hardware-component">
-                            <div class="hardware-component-icon" aria-hidden="true">♫</div>
-
-                            <div>
-                                <strong>MAX98357A + speaker</strong>
-                                <p>I²S amplifier · Audio output</p>
-                            </div>
-
-                            <span class="hardware-planned-label">Planned</span>
-                        </div>
                     </div>
 
-                    <!-- NEXT MILESTONE -->
-
-                    <div class="hardware-next-card">
-                        <div>
-                            <span class="hardware-eyebrow">NEXT MILESTONE</span>
-                            <h3>Secure device pairing</h3>
-
-                            <p>
-                                Register the ESP32-S3 to your account,
-                                verify its identity on the backend, and then
-                                enable live connection status.
-                            </p>
-                        </div>
-
-                        <span class="hardware-step-label">
-                            Step 1 of hardware integration
-                        </span>
-                    </div>
-
-                </div>
-            </section>
-
-            <!-- SETTINGS SECTION -->
-
-            <section id="settingsSection" class="content-section">
-                <div class="section-header">
-                    <div>
-                        <h2>Settings</h2>
-                        <p>Manage your assistant</p>
-                    </div>
                 </div>
 
                 <div class="empty-state">
-                    <div class="empty-icon">⚙</div>
-                    <h3>Settings coming soon</h3>
+
+                    <div class="empty-icon">
+                        ⚙
+                    </div>
+
+                    <h3>
+                        Hardware integration
+                    </h3>
+
+                    <p>
+                        ESP32 and hardware control will be
+                        connected in a later stage.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 SETTINGS SECTION
+                 ================================================= -->
+
+            <section id="settingsSection" class="content-section">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Settings
+                        </h2>
+
+                        <p>
+                            Manage your assistant
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        ⚙
+                    </div>
+
+                    <h3>
+                        Settings coming soon
+                    </h3>
+
                     <p>
                         Account and assistant settings
                         will be added here.
                     </p>
+
                 </div>
+
             </section>
 
         </main>
+
     </div>
 
-    <!-- YOUR EXISTING JAVASCRIPT -->
 
+    <!-- =========================================================
+         JAVASCRIPT
+         ========================================================= -->
+
+    
     <script src="script.js"></script>
+    <script src="hardware.js"></script>
 
 </body>
+
 </html>
